@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Give a structural argument showing that the Desargues graph $D$ has no induced embedding in an abelian Cayley graph of order $30$ and degree $5$.",
+      "id": "order-five-branch",
+      "lean_fragment": "  ∀ (A : Type) [AddCommGroup A] [Finite A], Nat.card A = 30 →\n    ∀ (S : Finset A), 0 ∉ S → (∀ s ∈ S, -s ∈ S) → S.card = 5 →\n      ¬ ∃ f : ({p : Finset (Fin 5) // p.card = 2} ⊕\n               {p : Finset (Fin 5) // p.card = 2}) ↪ A,\n        ∀ u v, (match u, v with\n          | Sum.inl a, Sum.inr b => Disjoint a.val b.val\n          | Sum.inr a, Sum.inl b => Disjoint a.val b.val\n          | _, _ => False) ↔ f v - f u ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $[5]=\\{1,2,3,4,5\\}$. Present $D$ as two copies of the two-element subsets of $[5]$. Vertices on opposite sides are adjacent if and only if their subsets are disjoint. This is the middle-layer description of Proposition 4.11 after complementing the three-element subsets.",
+      "id": "desargues-graph",
+      "lean_fragment": "      ¬ ∃ f : ({p : Finset (Fin 5) // p.card = 2} ⊕\n               {p : Finset (Fin 5) // p.card = 2}) ↪ A,\n        ∀ u v, (match u, v with\n          | Sum.inl a, Sum.inr b => Disjoint a.val b.val\n          | Sum.inr a, Sum.inl b => Disjoint a.val b.val\n          | _, _ => False) ↔ f v - f u ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Gamma$ be a finite abelian group written additively with $|\\Gamma|=30$.",
+      "id": "host-order",
+      "lean_fragment": "∀ (A : Type) [AddCommGroup A] [Finite A], Nat.card A = 30 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S\\subseteq\\Gamma$ have $|S|=5$, $0\\notin S$, and $S=-S$. Distinct vertices $x,y$ of $\\operatorname{Cay}(\\Gamma,S)$ are adjacent exactly when $y-x\\in S$. The host may be disconnected.",
+      "id": "connection-set",
+      "lean_fragment": "∀ (S : Finset A), 0 ∉ S → (∀ s ∈ S, -s ∈ S) → S.card = 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection $f$ from the vertices of $D$ to $\\Gamma$ that satisfies\n$$\nu\\sim_D v\\ \\Longleftrightarrow\\ f(v)-f(u)\\in S\n$$\nfor all distinct vertices $u,v$.",
+      "id": "induced-embedding",
+      "lean_fragment": "      ¬ ∃ f : ({p : Finset (Fin 5) // p.card = 2} ⊕\n               {p : Finset (Fin 5) // p.card = 2}) ↪ A,\n        ∀ u v, (match u, v with\n          | Sum.inl a, Sum.inr b => Disjoint a.val b.val\n          | Sum.inr a, Sum.inl b => Disjoint a.val b.val\n          | _, _ => False) ↔ f v - f u ∈ S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c40abc1cff2eb428d362418f745ee03424e73029",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition rules out an induced Desargues embedding for every finite abelian group of order thirty and every admissible five-element connection set. The graph model uses the two sheets of the bipartite Kneser graph described in the paper. The registered Trureturing theorem supplies the structural proof for this branch.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed this branch and established the minimum order with checked SAT exclusion certificates and a cube construction. The registered written structural proof is by Zixuan He in Theorem Two, Section Three dot One. Trureturing provides the corresponding formal proof.",
+      "motivation": "The five-dimensional cube gives an induced Desargues copy in a host of order thirty-two and degree five. At order thirty and degree five the counting bound is strict and still permits the candidate. The source therefore asks for a structural exclusion in addition to its checked SAT exclusion certificates.",
+      "statement": "Give a structural argument showing that the Desargues graph $D$ has no induced embedding in an abelian Cayley graph of order $30$ and degree $5$.\n\nProposition 4.11 gives an induced copy in the five-dimensional cube, a host of order $32$ and degree $5$. Theorem 5.1 establishes the minimum order $\\eta(D)=32$ using checked SAT exclusions and that construction. At $(30,5)$ the degree-counting inequality in Remark 6.7 is strict. The question asks for a structural argument for this particular exclusion.",
+      "title": "The structural exclusion of thirty-vertex five-regular abelian Cayley hosts of the Desargues graph"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个三十阶有限阿贝尔群和每个符合条件的五元连接集排除德萨格图的诱导嵌入。形式化沿用原论文所述二部克内泽图的两层模型。已登记的 Trureturing 定理给出这一分支的结构性证明。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 提出该子问，并通过经核验的 SAT 排除证书和超立方体构造确定最小宿主阶。已登记的书面结构性证明由 Zixuan He 给出，位于定理二第三节第一小节。Trureturing 提供相应的形式化证明。",
+      "motivation": "五维超立方体提供三十二阶五正则宿主，其中有德萨格图的诱导副本。三十阶五正则候选满足严格的计数不等式，单靠这一不等式仍可容许该候选。原论文已有经核验的 SAT 排除证书，另问如何从结构上排除这一候选。",
+      "statement": "给出结构性论证，证明德萨格图 $D$ 无法诱导嵌入任何三十阶五正则阿贝尔凯莱图。\n\n命题 4.11 在五维超立方体中构造了诱导副本，该宿主的阶为 $32$，度数为 $5$。定理 5.1 将经核验的 SAT 排除与该构造结合，得到最小宿主阶 $\\eta(D)=32$。备注 6.7 中的度数计数不等式在 $(30,5)$ 处为严格不等式。本问要求对这一候选给出结构性排除。",
+      "title": "德萨格图的三十阶五正则阿贝尔凯莱宿主的结构性排除"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-065236-93CE-DesarguesDegreeFiveCayleyHostObstruction",
+  "review_scope": {
+    "boundary_cases": "If the host is disconnected, its full group still contributes to the specified order. For a repeated source vertex, the two vertices lie on the same sheet and their image difference is zero. Both sides of the proposed adjacency equivalence are false.",
+    "correspondence": {
+      "conclusion": "There is no injective map of the Desargues vertex set into this host that preserves both adjacency and nonadjacency. The excluded existence is the proposition to prove.",
+      "correspondence": "A two-sheeted sum of subtypes encodes the Desargues vertices. The target tests membership of the image difference in the connection set in the reverse order from Definition Two dot One, which is equivalent by inverse closure. The diagonal added by the Lean quantifiers is automatic by zero exclusion.",
+      "definitions": "Definition Two dot One gives the induced embedding conditions. Proposition Four dot Eleven identifies the Desargues graph with the middle layers of the five-dimensional cube. Complementing each three-element set converts containment to disjointness between the two sheets of two-element sets.",
+      "hypotheses": "Every host is built on a finite additive abelian group of order thirty. Its connection set contains exactly five elements, excludes zero, and is closed under additive inverses. The group and the connection set range independently over all admissible choices.",
+      "reviewer": "site-review-LrZuuW40cbttPBuc15fZuVcJNQN4qtQC9qn-GUNS_2Y",
+      "scope": "The target covers the explicitly posed order-thirty degree-five branch. The SAT result and cube construction provide context. The requirement for a structural argument is addressed by the method of the cited proof, while the proposition expresses its exclusion conclusion.",
+      "source_statement": "The second question in the final sentence of Section Eight, Problem Two asks for a structural argument excluding degree five at order thirty for the Desargues graph."
+    },
+    "dependencies": "The frozen Target imports only Mathlib. The source identification uses the middle layers of the cube and the induced embedding definition. The independent proof handoff cites the fixed upstream theorem for this case.",
+    "domains": "The source concerns simple undirected graphs on finite additive abelian groups. The Lean type of vertex labels is the sum of two copies of the two-element finite subsets of a five-element type.",
+    "nonvacuity": "The cyclic group of order thirty has an admissible set consisting of the residues one, two, their negatives and fifteen. The Desargues graph has twenty vertices, so the order hypotheses and the size of the injection domain permit testing inducedness.",
+    "preparer": "site-publication-c40abc1cff2eb428d362418f745ee03424e73029",
+    "reviewer": "site-review-LrZuuW40cbttPBuc15fZuVcJNQN4qtQC9qn-GUNS_2Y",
+    "source_sha256": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f",
+    "target_digest": "17a61455b71ac2968c46a16869ddced957c3ce83c4c0472f278cd69c51488bea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem Two, the last clause asking for a structural exclusion of the non-tight order-thirty, degree-five Desargues candidate.",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka determined the minimum order using checked SAT exclusions and a cube construction. Zixuan He later gave a written structural exclusion of the degree-five case in Theorem Two, Section Three dot One. Trureturing formalized the same exclusion by analyzing the quotient by the involution.",
+    "revision": "c40abc1cff2eb428d362418f745ee03424e73029",
+    "sha256": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f"
+  },
+  "source_digest": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f",
+  "sources": {
+    "README.md": {
+      "sha256": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [AddCommGroup A] [Finite A], Nat.card A = 30 →\n    ∀ (S : Finset A), 0 ∉ S → (∀ s ∈ S, -s ∈ S) → S.card = 5 →\n      ¬ ∃ f : ({p : Finset (Fin 5) // p.card = 2} ⊕\n               {p : Finset (Fin 5) // p.card = 2}) ↪ A,\n        ∀ u v, (match u, v with\n          | Sum.inl a, Sum.inr b => Disjoint a.val b.val\n          | Sum.inr a, Sum.inl b => Disjoint a.val b.val\n          | _, _ => False) ↔ f v - f u ∈ S\n",
+    "state": "preparing",
+    "target_digest": "17a61455b71ac2968c46a16869ddced957c3ce83c4c0472f278cd69c51488bea"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个排除回答第二题单独提出的五正则子问，解释为何即使正则度数计数不等式为严格不等式，仍可排除该候选。"
         }
       },
+      "review": {
+        "boundary_cases": "If the host is disconnected, its full group still contributes to the specified order. For a repeated source vertex, the two vertices lie on the same sheet and their image difference is zero. Both sides of the proposed adjacency equivalence are false.",
+        "correspondence": {
+          "conclusion": "There is no injective map of the Desargues vertex set into this host that preserves both adjacency and nonadjacency. The excluded existence is the proposition to prove.",
+          "correspondence": "A two-sheeted sum of subtypes encodes the Desargues vertices. The target tests membership of the image difference in the connection set in the reverse order from Definition Two dot One, which is equivalent by inverse closure. The diagonal added by the Lean quantifiers is automatic by zero exclusion.",
+          "definitions": "Definition Two dot One gives the induced embedding conditions. Proposition Four dot Eleven identifies the Desargues graph with the middle layers of the five-dimensional cube. Complementing each three-element set converts containment to disjointness between the two sheets of two-element sets.",
+          "hypotheses": "Every host is built on a finite additive abelian group of order thirty. Its connection set contains exactly five elements, excludes zero, and is closed under additive inverses. The group and the connection set range independently over all admissible choices.",
+          "reviewer": "site-review-LrZuuW40cbttPBuc15fZuVcJNQN4qtQC9qn-GUNS_2Y",
+          "scope": "The target covers the explicitly posed order-thirty degree-five branch. The SAT result and cube construction provide context. The requirement for a structural argument is addressed by the method of the cited proof, while the proposition expresses its exclusion conclusion.",
+          "source_statement": "The second question in the final sentence of Section Eight, Problem Two asks for a structural argument excluding degree five at order thirty for the Desargues graph."
+        },
+        "dependencies": "The frozen Target imports only Mathlib. The source identification uses the middle layers of the cube and the induced embedding definition. The independent proof handoff cites the fixed upstream theorem for this case.",
+        "domains": "The source concerns simple undirected graphs on finite additive abelian groups. The Lean type of vertex labels is the sum of two copies of the two-element finite subsets of a five-element type.",
+        "evidence": {
+          "audit_sha256": "fbde17d1c208b4e77cddb3b5c8def17f2f1d05d39507b702f37580f573857dda",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e176ab3ab803509e9248640cd6f7221e98a8208135eaf549924ac170d1a992e"
+        },
+        "nonvacuity": "The cyclic group of order thirty has an admissible set consisting of the residues one, two, their negatives and fifteen. The Desargues graph has twenty vertices, so the order hypotheses and the size of the injection domain permit testing inducedness.",
+        "preparer": "site-publication-c40abc1cff2eb428d362418f745ee03424e73029",
+        "reviewer": "site-review-LrZuuW40cbttPBuc15fZuVcJNQN4qtQC9qn-GUNS_2Y",
+        "source_sha256": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f",
+        "target_digest": "17a61455b71ac2968c46a16869ddced957c3ce83c4c0472f278cd69c51488bea"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "c40abc1cff2eb428d362418f745ee03424e73029",
         "sha256": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17a61455b71ac2968c46a16869ddced957c3ce83c4c0472f278cd69c51488bea"
     }
   }
