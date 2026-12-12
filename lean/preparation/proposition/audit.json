@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both generated and nongenerating connection sets are included. The proof obligation applies to the full host group even if the associated graph has several components.",
+      "clause": "order-five-branch",
+      "conclusion": "The target negates the existence of an induced embedding. It is therefore proved by establishing the exclusion named in the question.",
+      "definitions": "Definition Two dot One supplies the notion of induced embedding, and Proposition Four dot Eleven supplies the Desargues vertex and edge model.",
+      "dependencies": "The earlier SAT theorem establishes the numerical exclusion. The structural proof handoff cites the separate formal theorem for this host order and degree.",
+      "hypotheses": "The target assumes order thirty and degree five together with finiteness, commutativity, inverse closure and exclusion of zero.",
+      "nonvacuity": "The residue classes one, two, their negatives and fifteen in the cyclic group of order thirty meet all host hypotheses.",
+      "quantifiers": "The question excludes an embedding for every finite abelian host of the specified order and every admissible connection set of the specified degree.",
+      "scope_and_credit": "The final clause is independently asked by Fokam Souop and Bitjoka. The adjacent degree-six question and the broader minimum-order question have separate scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both same-sheet cases give false, even for different labels. Opposite-sheet vertices with the same two-element label are distinct vertices that are nonadjacent.",
+      "clause": "desargues-graph",
+      "conclusion": "The cases of the match encode exactly the adjacency of the bipartite Kneser graph identified with Desargues in the proof of Proposition Four dot Eleven.",
+      "definitions": "Complementation sends each three-element subset to a two-element subset. Containment in the original three-element set is equivalent to disjointness from its complement.",
+      "dependencies": "Proposition Four dot Eleven gives this model via complementation. The Lean encoding uses finite subsets and disjointness from Mathlib.",
+      "hypotheses": "Each sheet uses only subsets of cardinality two. A source edge must join distinct sheets, with disjoint labels across the sheets.",
+      "nonvacuity": "There are ten labels on each sheet, and disjoint pairs of two-element subsets of a five-element set exist.",
+      "quantifiers": "The sum contains each two-element subset of a five-element ground set on each of two distinct sheets, and the adjacency definition ranges over both endpoints.",
+      "scope_and_credit": "The graph model comes from the original paper by Fokam Souop and Bitjoka and identifies the source graph of the degree-five subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order is the cardinality of the entire group, including when the connection set generates a proper subgroup and the host is disconnected.",
+      "clause": "host-order",
+      "conclusion": "Every additive abelian group of order thirty is covered by the obstruction, so any induced copy in such a group would contradict the target.",
+      "definitions": "The order of a Cayley host is the group cardinality. In Lean, Nat.card gives that cardinality using the finite structure in the binder.",
+      "dependencies": "Definition Two dot One uses the full group order. Connected reduction in Lemma Two dot Three is a separate result and supplies no extra hypothesis.",
+      "hypotheses": "The finite structure, additive commutative group structure, and cardinality thirty are all explicit in the frozen target.",
+      "nonvacuity": "The additive cyclic group of residues modulo thirty is a finite abelian group of the required order.",
+      "quantifiers": "The leading universal binder ranges over all types carrying a finite additive commutative group structure. The order condition then selects the intended hosts.",
+      "scope_and_credit": "The order thirty is the exact order named in the last clause of Problem Two by Fokam Souop and Bitjoka.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero exclusion prevents a self-loop and inverse closure permits a nonzero self-inverse step. In the cyclic group of order thirty, the steps three, six, their negatives and fifteen give an admissible set generating a proper subgroup.",
+      "clause": "connection-set",
+      "conclusion": "Under these hypotheses each vertex has five distinct neighbors, and the membership test used at the end of the proposition is the host adjacency predicate.",
+      "definitions": "The connection set specifies adjacency by membership of a coordinate difference, and its cardinality is the regular degree of the Cayley graph.",
+      "dependencies": "Section Two defines a connection set and shows that its cardinality gives the Cayley graph degree. Definition Two dot One makes that the degree of the embedding.",
+      "hypotheses": "The finite set has five elements and excludes zero. Applying inverse closure twice gives the equality of the set and its set of negatives in the manuscript.",
+      "nonvacuity": "Together the residues one, two, negative one, negative two and fifteen give five distinct nonzero elements closed under additive inverses.",
+      "quantifiers": "The target quantifies over every finite set of group elements and over each member of the set when it requires the additive inverse to belong.",
+      "scope_and_credit": "The degree and connection-set assumptions follow the original paper’s last clause of Problem Two and the definitions for its Cayley hosts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal source vertices there is no edge, and the image difference is zero. For distinct source vertices the injection yields distinct images.",
+      "clause": "induced-embedding",
+      "conclusion": "The negated existential excludes each injection satisfying the full adjacency equivalence, including the equivalence for pairs that are not edges.",
+      "definitions": "An embedding arrow represents an injective function. The biconditional requires agreement of adjacency and nonadjacency with the host.",
+      "dependencies": "Definition Two dot One uses the reverse image difference. Negation closure makes the two difference tests equivalent. Proposition Four dot Eleven supplies source adjacency.",
+      "hypotheses": "The Cayley connection set omits zero and is invariant under taking negatives. These hypotheses allow the diagonal and either order of subtraction.",
+      "nonvacuity": "The source has twenty vertices and the host thirty, so an injection is possible at the level of vertex sets and inducedness is the substantive restriction.",
+      "quantifiers": "The target excludes any injective vertex map for which the adjacency condition holds for every ordered pair of source vertices.",
+      "scope_and_credit": "This captures the exclusion conclusion asked by the original authors. The cited Trureturing proof realizes it with an induced graph embedding.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e176ab3ab803509e9248640cd6f7221e98a8208135eaf549924ac170d1a992e",
+  "repository": "lean4human/L4H-20261212-065236-93CE-DesarguesDegreeFiveCayleyHostObstruction",
+  "reviewer_operation": "site-review-LrZuuW40cbttPBuc15fZuVcJNQN4qtQC9qn-GUNS_2Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final clause of Section Eight, Problem Two independently asks for the non-tight degree-five exclusion at order thirty. Definition Two dot One supplies the finite abelian host, connection set, and induced embedding. The proof of Proposition Four dot Eleven identifies the Desargues vertices and adjacency by complementation. The five anchored clauses cover the universal host and connection-set hypotheses, the entire source graph model, and the nonexistence of an induced copy. The cited formal proof uses the involution quotient and answers the structural branch. The two degree-six candidates and the broader minimum-order equality are separate from this frozen proposition.",
+  "source_digest": "62d77f4e84ccabbcaba9efbe5526c11a5c95c327f5e4908fe6474db087a0c79f",
+  "target_id": "proposition"
+}
